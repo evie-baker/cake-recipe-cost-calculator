@@ -1,136 +1,34 @@
-# 🎂 Cake Recipe Cost Calculator - Ghana
+# Bakewise — food business workspace
 
-A simple, web-based cost calculator for cake bakers in Ghana. Calculate your cake costs in GH₵ (Ghana cedis) with ease!
+A fresh React, TypeScript and Vite application for managing recipe costs and a small food business. The current version works without accounts or external services and stores data in the browser.
 
-## Features
+## Run it on your computer
 
-### 1. **Ingredient Database**
-- Add, edit, and delete ingredients
-- Categorize ingredients (dry, wet, decorations, packaging)
-- Track purchase price, quantity, and units (kg, g, litre, ml, cup, tablespoon, teaspoon, each)
-- All data saved in your browser's local storage
+1. Install **Node.js LTS** from [nodejs.org](https://nodejs.org/) if it is not already installed.
+2. Download or clone this repository and open its folder in a terminal.
+3. Run `npm install` once to install the project tools.
+4. Run `npm run dev` and open the local address printed in the terminal (usually `http://localhost:5173`).
+5. To check a production build, run `npm run build`. The finished website files are placed in `dist/`.
 
-### 2. **Recipe Calculator**
-- Select ingredients from your database
-- Enter the amount used in your recipe
-- Automatic cost calculation based on purchase price
-- Easy ingredient removal from recipes
+No Supabase project, credentials, account, or `.env` file is needed for this version.
 
-### 3. **Cake Costs**
-- Add costs for:
-  - Packaging
-  - Electricity
-  - Gas
-  - Water
-  - Labour
-  - Transport
-  - Decorations
-- Set profit percentage
+## What is included
 
-### 4. **Packaging Management**
-Set prices for different sizes:
-- 6-inch, 8-inch, 10-inch, 12-inch boxes
-- 8-inch, 10-inch, 12-inch cake boards
-- Cake drum
-- Ribbon
-- Dowels
+- Responsive workspace with Dashboard, Ingredients, Recipe Library, Recipe Calculator, Product Costing placeholder, Pricing & Profit, Products & Saved Prices, Customers, Orders, Reports, and Settings navigation.
+- Working create/edit/delete flows for ingredients, recipes, products and customers; order creation and status updates; recipe scaling; suggested selling prices; and product price approval.
+- GHS as the default display currency; optional common currency choices in Settings.
+- JSON data export and validated import in Settings. Import replaces the current browser data after confirmation.
+- Netlify single-page-app routing configuration in `netlify.toml`.
+- A `DataStore` interface separate from the UI and a local-storage implementation. A future Supabase adapter can implement this boundary.
 
-### 5. **Decorations**
-Add and manage decoration costs:
-- Gold leaf
-- Fresh flowers
-- Topper
-- Fondant
-- Wafer paper flowers
-- Edible image
-- Sprinkles
-- Sugar balls
-- Food colouring
-- And more!
+## Important: where your data lives
 
-### 6. **Cost Summary**
-Visualize your complete cost breakdown:
-- Total ingredient cost
-- Decoration cost
-- Packaging cost
-- Labour
-- Utilities (Electricity + Gas + Water)
-- Transport
-- **Total production cost**
-- **Profit**
-- **Final selling price**
+For now, records are stored in this browser on this device. They are **not uploaded or backed up online**, and another device or browser will not see them. Browser storage can be cleared, so use **Settings → Export backup** regularly and keep the downloaded JSON file somewhere safe. Import that file on another device to transfer the records. There is no fake sign-in or pretend cloud sync.
 
-## How to Use
+## Later Supabase setup
 
-1. **Open the app** in your web browser
-2. **Go to Ingredients tab** - Add all your ingredients with their costs
-3. **Go to Recipe tab** - Create a new recipe by selecting ingredients and quantities
-4. **Go to Packaging tab** - Set your packaging prices (boxes, boards, etc.)
-5. **Go to Decorations tab** - Add your decoration items and costs
-6. **Go to Cost Summary tab** - Enter other costs and set your profit margin
-7. **View your final selling price!**
+When you are ready for online accounts and shared data, create a Supabase project and configure its project URL and publishable/anon key as frontend environment variables (for example `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`). Only the publishable key belongs in a browser app; never put a service-role key in frontend code. Add the database migrations, authentication and row-level access policies in that later stage, then implement the `DataStore` adapter and a migration flow for existing JSON exports. This project intentionally does not connect to Supabase or require credentials yet.
 
-## Installation
+## Notes on costing
 
-Simply download or clone this repository and open `index.html` in your web browser. No installation or server required!
-
-```bash
-git clone https://github.com/yourusername/cake-recipe-cost-calculator.git
-cd cake-recipe-cost-calculator
-# Open index.html in your browser
-```
-
-## Technology
-
-- **HTML5** - Structure
-- **CSS3** - Styling (responsive design)
-- **JavaScript (Vanilla)** - Functionality
-- **LocalStorage** - Data persistence (no server required)
-
-## Compatibility
-
-- ✅ Desktop browsers (Chrome, Firefox, Safari, Edge)
-- ✅ Mobile browsers (iOS Safari, Chrome Mobile)
-- ✅ Tablet browsers
-
-## Data Storage
-
-All your data is stored locally in your browser using LocalStorage. This means:
-- ✅ Your data stays private
-- ✅ Works offline
-- ✅ No internet required
-- ⚠️ Data is lost if you clear browser cache/cookies
-
-## Tips for Best Results
-
-1. **Build your ingredient database first** - Add all ingredients you commonly use
-2. **Keep prices updated** - Update ingredient costs as prices change
-3. **Test different profit margins** - See how different percentages affect your final price
-4. **Save multiple recipes** - Create variations for different cake sizes
-5. **Export your costs** - Take screenshots for your records
-
-## Example Calculation
-
-**Ingredient Cost**: GH₵50
-**Packaging**: GH₵5
-**Utilities**: GH₵3
-**Labour**: GH₵20
-**Decorations**: GH₵10
-**Transport**: GH₵2
-
-**Total Production Cost**: GH₵90
-**Profit Margin**: 50%
-**Profit**: GH₵45
-**Final Selling Price**: GH₵135
-
-## Support
-
-For issues or suggestions, please contact the developer.
-
-## License
-
-Free to use and modify for personal or commercial purposes.
-
----
-
-**Made with ❤️ for Ghanaian Bakers**
+Ingredient unit cost is the entered pack price divided by pack quantity. Recipe cost sums the saved ingredient line costs. Product unit cost currently treats one recipe yield portion as the product base and adds per-unit labour, packaging and other overhead entered on the product. Suggested price uses `cost / (1 - target margin)`. Check units and product yield assumptions carefully before relying on estimates for real pricing. Reports are estimates, not accounting or tax records.

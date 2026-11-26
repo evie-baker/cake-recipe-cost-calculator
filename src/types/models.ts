@@ -1,0 +1,10 @@
+export type Ingredient = { id: string; name: string; category: string; unit: string; packPrice: number; packQuantity: number; updatedAt: string };
+export type RecipeLine = { ingredientId: string; quantity: number };
+export type Recipe = { id: string; name: string; category: string; servings: number; notes: string; ingredients: RecipeLine[]; updatedAt: string };
+export type Product = { id: string; name: string; recipeId: string; laborCost: number; packagingCost: number; overheadCost: number; targetMargin: number; approvedPrice: number | null; updatedAt: string };
+export type Customer = { id: string; name: string; email: string; phone: string; notes: string; createdAt: string };
+export type OrderItem = { productId: string; name: string; quantity: number; unitPrice: number };
+export type Order = { id: string; customerId: string; items: OrderItem[]; status: 'Enquiry' | 'Confirmed' | 'In progress' | 'Ready' | 'Completed' | 'Cancelled'; dueDate: string; createdAt: string };
+export type BusinessSettings = { businessName: string; currency: string; overheadRate: number };
+export type AppData = { schemaVersion: 1; ingredients: Ingredient[]; recipes: Recipe[]; products: Product[]; customers: Customer[]; orders: Order[]; settings: BusinessSettings };
+export const emptyAppData = (): AppData => ({ schemaVersion: 1, ingredients: [], recipes: [], products: [], customers: [], orders: [], settings: { businessName: 'My food business', currency: 'GHS', overheadRate: 0 } });

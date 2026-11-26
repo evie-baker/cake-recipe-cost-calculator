@@ -1,0 +1,2 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = { content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'], theme: { extend: { colors: { ink: '#292b29', muted: '#777a73', cream: '#faf9f6', sage: '#66816f', 'sage-light': '#edf2ed', line: '#ecebe6', peach: '#f5e7db' }, boxShadow: { card: '0 4px 24px rgba(44, 49, 42, .045)' } }, fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui'] } }, plugins: [] };
